@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adaptive Learning Platform</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f7fb;
+      color: #333;
+    }
+    header {
+      background: #4A90E2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #357ABD;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #4A90E2;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #357ABD;
+    }
+    canvas {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Adaptive Learning Platform</h1>
+    <p>Personalized study system with AI-driven recommendations</p>
+  </header>
+
+  <nav>
+    <a href="#upload">Upload Docs</a>
+    <a href="#quiz">Assessment</a>
+    <a href="#analytics">Progress</a>
+    <a href="#recommendations">AI Suggestions</a>
+  </nav>
+
+  <section id="upload" class="card">
+    <h2>📂 Upload Study Documents</h2>
+    <input type="file" id="fileInput">
+    <p id="fileInfo"></p>
+  </section>
+
+  <section id="quiz" class="card">
+    <h2>📝 Automated Assessment</h2>
+    <p>Sample Question: What is 5 + 3?</p>
+    <input type="number" id="answer" placeholder="Enter answer">
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="result"></p>
+  </section>
+
+  <section id="analytics" class="card">
+    <h2>📊 Progress Analytics</h2>
+    <canvas id="progressChart" width="400" height="200"></canvas>
+  </section>
+
+  <section id="recommendations" class="card">
+    <h2>🤖 AI Study Recommendations</h2>
+    <button onclick="generateRecommendation()">Get Suggestion</button>
+    <p id="recommendationText"></p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // File Upload
+    document.getElementById("fileInput").addEventListener("change", function() {
+      const file = this.files[0];
+      document.getElementById("fileInfo").textContent = 
+        "Uploaded: " + file.name;
+    });
+
+    // Quiz Check
+    function checkAnswer() {
+      const ans = document.getElementById("answer").value;
+      if(ans == 8){
+        document.getElementById("result").textContent = "✅ Correct!";
+      } else {
+        document.getElementById("result").textContent = "❌ Try Again!";
+      }
+    }
+
+    // Chart.js Progress
+    const ctx = document.getElementById('progressChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Math', 'Science', 'English'],
+        datasets: [{
+          label: 'Progress %',
+          data: [70, 55, 85],
+        }]
+      }
+    });
+
+    // AI Recommendation (Dummy)
+    function generateRecommendation() {
+      const suggestions = [
+        "Focus on practicing Algebra problems.",
+        "Review last week's Science notes.",
+        "Improve essay writing in English.",
+        "Revise Trigonometry formulas."
+      ];
+      const random = suggestions[Math.floor(Math.random()*suggestions.length)];
+      document.getElementById("recommendationText").textContent = random;
+    }
+  </script>
+</body>
+</html>
